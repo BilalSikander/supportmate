@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{% if editing %}Edit FAQ{% else %}New FAQ{% endif %}{% endblock %}
+{% block page_title %}{% if editing %}Edit FAQ{% else %}New FAQ{% endif %}{% endblock %}
+{% block content %}
+<div class="card"><div class="card-body">
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Question</label>
+      <input type="text" name="question" value="{{ faq.question or '' }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Answer</label>
+      <textarea name="answer" class="form-control" rows="4" required>{{ faq.answer or '' }}</textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Category</label>
+      <input type="text" name="category" value="{{ faq.category or 'General' }}" class="form-control">
+    </div>
+    <div class="form-check mb-3">
+      <input type="checkbox" name="is_active" class="form-check-input" id="isActive"
+             {% if faq.is_active or not faq.id %}checked{% endif %}>
+      <label class="form-check-label" for="isActive">Active</label>
+    </div>
+    <button class="btn btn-primary">Save</button>
+    <a href="{{ url_for('admin.faqs') }}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}

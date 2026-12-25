@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Analytics{% endblock %}
+{% block page_title %}Analytics{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="stat-card"><div class="label">Conversations</div><div class="value">{{ total_convs }}</div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="label">Messages</div><div class="value">{{ total_msgs }}</div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="label">Leads</div><div class="value">{{ total_leads }}</div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="label">Conversion</div><div class="value">{{ conv_rate }}%</div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card"><div class="card-body">
+    <h6>Top FAQs</h6>
+    <table class="table table-sm">
+      <thead><tr><th>Question</th><th class="text-end">Hits</th></tr></thead>
+      <tbody>
+      {% for f in top_faqs %}
+        <tr><td>{{ f.question[:70] }}</td><td class="text-end">{{ f.hit_count }}</td></tr>
+      {% else %}<tr><td colspan="2" class="text-muted text-center">No data yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div></div></div>
+
+  <div class="col-lg-6"><div class="card"><div class="card-body">
+    <h6>Lead Status</h6>
+    <table class="table table-sm">
+      <tbody>
+      {% for st, count in lead_status.items() %}
+        <tr><td>{{ st|title }}</td><td class="text-end">{{ count }}</td></tr>
+      {% else %}<tr><td colspan="2" class="text-muted text-center">No leads yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div></div></div>
+
+  <div class="col-lg-6"><div class="card"><div class="card-body">
+    <h6>Enquiry Categories</h6>
+    <table class="table table-sm">
+      <tbody>
+      {% for cat, count in lead_categories.items() %}
+        <tr><td>{{ cat }}</td><td class="text-end">{{ count }}</td></tr>
+      {% else %}<tr><td colspan="2" class="text-muted text-center">No data.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div></div></div>
+
+  <div class="col-lg-6"><div class="card"><div class="card-body">
+    <h6>Unresolved Conversations</h6>
+    <p class="display-6">{{ unresolved }}</p>
+    <p class="text-muted small">Consider reviewing these conversations to identify FAQ gaps.</p>
+  </div></div></div>
+</div>
+{% endblock %}

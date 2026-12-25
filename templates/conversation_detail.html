@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Conversation {{ conv.id }}{% endblock %}
+{% block page_title %}Conversation Detail{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <div>
+    <strong>Session:</strong> {{ conv.session_id }}<br>
+    <strong>Started:</strong> {{ conv.started_at.strftime('%Y-%m-%d %H:%M') }}<br>
+    <strong>Status:</strong>
+    {% if conv.is_resolved %}<span class="badge bg-success">Resolved</span>
+    {% else %}<span class="badge bg-warning">Open</span>{% endif %}
+  </div>
+  {% if not conv.is_resolved %}
+  <form method="post" action="{{ url_for('admin.conversation_resolve', cid=conv.id) }}">
+    <button class="btn btn-success btn-sm"><i class="bi bi-check2-circle"></i> Mark Resolved</button>
+  </form>
+  {% endif %}
+</div>
+
+<div class="card"><div class="card-body">
+  {% for m in conv.messages %}
+    <div class="mb-3 {% if m.role=='user' %}text-end{% endif %}">
+      <div class="d-inline-block text-start message-wrap {% if m.role=='user' %}user-wrap{% else %}assistant-wrap{% endif %}">
+        <div class="small text-muted mb-1">{{ m.role|title }} · {{ m.created_at.strftime('%H:%M') }}</div>
+        <div class="bubble">{{ m.content }}</div>
+        {% if m.sources %}
+          <div class="mt-1">
+            {% for s in m.sources %}
+              <span class="badge bg-secondary">{{ s.type }}: {{ s.question or s.document or s.id }}</span>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div></div>
+{% endblock %}

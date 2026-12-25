@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Conversations{% endblock %}
+{% block page_title %}Conversations{% endblock %}
+{% block content %}
+<div class="card"><div class="card-body">
+  <table class="table table-hover">
+    <thead><tr><th>Session</th><th>Started</th><th>Last Activity</th><th>Messages</th><th>Lead</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for c in conversations %}
+      <tr>
+        <td>{{ c.session_id[:20] }}…</td>
+        <td>{{ c.started_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ c.last_activity.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ c.messages|length }}</td>
+        <td>{% if c.lead_captured %}<span class="badge bg-success">Yes</span>{% else %}—{% endif %}</td>
+        <td>{% if c.is_resolved %}<span class="badge bg-success">Resolved</span>{% else %}<span class="badge bg-warning">Open</span>{% endif %}</td>
+        <td class="text-end"><a href="{{ url_for('admin.conversation_detail', cid=c.id) }}" class="btn btn-sm btn-outline-primary">View</a></td>
+      </tr>
+    {% else %}<tr><td colspan="7" class="text-muted text-center">No conversations.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

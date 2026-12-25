@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}FAQs{% endblock %}
+{% block page_title %}FAQs{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-end mb-3">
+  <a href="{{ url_for('admin.faq_edit') }}" class="btn btn-primary">
+    <i class="bi bi-plus-lg"></i> New FAQ
+  </a>
+</div>
+<div class="card"><div class="card-body">
+  <table class="table table-hover">
+    <thead><tr><th>Question</th><th>Category</th><th>Active</th><th>Hits</th><th></th></tr></thead>
+    <tbody>
+    {% for f in faqs %}
+      <tr>
+        <td>{{ f.question[:80] }}</td>
+        <td>{{ f.category }}</td>
+        <td>{% if f.is_active %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-secondary">No</span>{% endif %}</td>
+        <td>{{ f.hit_count }}</td>
+        <td class="text-end">
+          <a href="{{ url_for('admin.faq_edit', fid=f.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+          <form method="post" action="{{ url_for('admin.faq_delete', fid=f.id) }}"
+                onsubmit="return confirm('Delete this FAQ?');" style="display:inline;">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}<tr><td colspan="5" class="text-muted text-center">No FAQs yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

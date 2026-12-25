@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Knowledge Base{% endblock %}
+{% block page_title %}Knowledge Base{% endblock %}
+
+{% block content %}
+<div class="card mb-3"><div class="card-body">
+  <h6>Upload Document</h6>
+  <form method="post" enctype="multipart/form-data" class="row g-2">
+    <div class="col-md-6">
+      <input type="file" name="file" class="form-control" accept=".pdf,.txt,.md" required>
+    </div>
+    <div class="col-md-2"><button class="btn btn-primary">Upload & Index</button></div>
+    <div class="col-md-4 text-muted small">PDF, TXT and MD supported. Content is chunked and embedded for retrieval.</div>
+  </form>
+</div></div>
+
+<div class="card"><div class="card-body">
+  <h6>Documents</h6>
+  <table class="table table-sm">
+    <thead><tr><th>Filename</th><th>Type</th><th>Size</th><th>Chunks</th><th>Status</th><th>Uploaded</th><th></th></tr></thead>
+    <tbody>
+    {% for d in documents %}
+      <tr>
+        <td>{{ d.filename }}</td>
+        <td>{{ d.file_type }}</td>
+        <td>{{ (d.file_size or 0) // 1024 }} KB</td>
+        <td>{{ d.chunk_count }}</td>
+        <td>
+          {% if d.status=='ready' %}<span class="badge bg-success">Ready</span>
+          {% elif d.status=='failed' %}<span class="badge bg-danger" title="{{ d.error_message }}">Failed</span>
+          {% else %}<span class="badge bg-warning">Processing</span>{% endif %}
+        </td>
+        <td>{{ d.uploaded_at.strftime('%Y-%m-%d') }}</td>
+        <td class="text-end">
+          <form method="post" action="{{ url_for('admin.knowledge_delete', did=d.id) }}"
+                onsubmit="return confirm('Delete {{ d.filename }}?');">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}<tr><td colspan="7" class="text-muted text-center">No documents uploaded yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Chat{% endblock %}
+{% block page_title %}Chat{% endblock %}
+
+{% block content %}
+<div class="chat-layout">
+  <div class="chat-panel">
+    <div class="chat-header">
+      <i class="bi bi-robot"></i> SupportMate AI Assistant
+      <span class="badge bg-success ms-2">Online</span>
+    </div>
+    <div class="chat-messages" id="messages">
+      <div class="message assistant">
+        <div class="bubble">Hi there! 👋 I'm SupportMate AI. Ask me anything about our
+        products, services, hours, or policies.</div>
+      </div>
+    </div>
+    <div class="suggestions" id="suggestions"></div>
+    <form class="chat-input" id="chatForm">
+      <input type="text" id="messageInput" placeholder="Type your question…" autocomplete="off">
+      <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i></button>
+    </form>
+
+    <div class="lead-form" id="leadForm" style="display:none;">
+      <h6>Would you like us to get in touch?</h6>
+      <input type="text" id="leadName" placeholder="Your name*" class="form-control mb-2">
+      <input type="email" id="leadEmail" placeholder="Email" class="form-control mb-2">
+      <input type="text" id="leadPhone" placeholder="Phone" class="form-control mb-2">
+      <input type="text" id="leadMessage" placeholder="Anything specific?" class="form-control mb-2">
+      <button class="btn btn-primary btn-sm" id="submitLead">Submit</button>
+      <button class="btn btn-outline-secondary btn-sm" id="skipLead">Not now</button>
+    </div>
+  </div>
+
+  <div class="info-panel">
+    <h6><i class="bi bi-info-circle"></i> Conversation</h6>
+    <p class="small text-muted">Session</p>
+    <p class="small fw-bold" id="sessionId">—</p>
+    <p class="small text-muted">Messages</p>
+    <p class="small fw-bold" id="msgCount">0</p>
+    <hr>
+    <h6><i class="bi bi-person-badge"></i> Lead Status</h6>
+    <p class="small" id="leadStatus">Not captured</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Settings{% endblock %}
+{% block page_title %}Settings{% endblock %}
+
+{% block content %}
+<div class="card"><div class="card-body">
+  <form method="post">
+    {% for key, label in [
+      ('company_name', 'Company Name'),
+      ('support_email', 'Support Email'),
+      ('greeting_message', 'Greeting Message'),
+      ('fallback_message', 'Fallback Message')
+    ] %}
+      <div class="mb-3">
+        <label class="form-label">{{ label }}</label>
+        <input type="text" name="{{ key }}" value="{{ settings.get(key, '') }}" class="form-control">
+      </div>
+    {% endfor %}
+    <button class="btn btn-primary">Save</button>
+  </form>
+</div></div>
+{% endblock %}

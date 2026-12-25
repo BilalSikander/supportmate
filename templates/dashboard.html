@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="stat-card"><div class="label">Total Conversations</div><div class="value">{{ total_conversations }}</div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="label">Resolved</div><div class="value">{{ resolved }}</div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="label">Captured Leads</div><div class="value">{{ total_leads }}</div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="label">KB Documents</div><div class="value">{{ total_docs }}</div></div></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-8">
+    <div class="card"><div class="card-body">
+      <h6 class="mb-3">Messages — Last 7 Days</h6>
+      <canvas id="msgChart" height="90"></canvas>
+    </div></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card h-100"><div class="card-body">
+      <h6>Recent Leads</h6>
+      {% for l in recent_leads %}
+        <div class="d-flex justify-content-between border-bottom py-2 small">
+          <div><strong>{{ l.name }}</strong><br><span class="text-muted">{{ l.email or l.phone }}</span></div>
+          <span class="badge bg-{% if l.status=='new' %}primary{% elif l.status=='contacted' %}warning{% elif l.status=='qualified' %}success{% else %}secondary{% endif %}">{{ l.status }}</span>
+        </div>
+      {% else %}<p class="text-muted small">No leads yet.</p>{% endfor %}
+    </div></div>
+  </div>
+</div>
+
+<div class="card"><div class="card-body">
+  <h6>Recent Conversations</h6>
+  <table class="table table-sm">
+    <thead><tr><th>Session</th><th>Started</th><th>Messages</th><th>Lead</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for c in recent_convos %}
+      <tr>
+        <td>{{ c.session_id[:18] }}…</td>
+        <td>{{ c.started_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ c.messages|length }}</td>
+        <td>{% if c.lead_captured %}<span class="badge bg-success">Yes</span>{% else %}—{% endif %}</td>
+        <td>{% if c.is_resolved %}<span class="badge bg-success">Resolved</span>{% else %}<span class="badge bg-warning">Open</span>{% endif %}</td>
+        <td class="text-end"><a href="{{ url_for('admin.conversation_detail', cid=c.id) }}" class="btn btn-sm btn-outline-primary">View</a></td>
+      </tr>
+    {% else %}<tr><td colspan="6" class="text-muted text-center">No conversations yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('msgChart'), {
+  type: 'bar',
+  data: {
+    labels: {{ chart_labels|tojson }},
+    datasets: [{ label: 'Messages', data: {{ chart_values|tojson }},
+      backgroundColor: 'rgba(43,108,176,.6)' }]
+  },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+</script>
+{% endblock %}
